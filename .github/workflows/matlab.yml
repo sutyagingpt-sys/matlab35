@@ -1,0 +1,29 @@
+name: MATLAB Variant 35
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2024a
+          products: Control_System_Toolbox
+      - name: Calculate and export figures
+        uses: matlab-actions/run-command@v3
+        with:
+          command: run_export
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: variant35_results
+          path: MATLAB_results/
+          if-no-files-found: warn
+          retention-days: 7
